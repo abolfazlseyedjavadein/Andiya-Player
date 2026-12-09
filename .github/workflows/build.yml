@@ -92,10 +92,8 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          name: Andiya-Windows
-          path: dist
+      # Windows builds remain available as CI artifacts. Publish Windows
+      # downloads separately after publisher signing and signature verification.
       - uses: actions/download-artifact@v4
         with:
           name: Andiya-macOS

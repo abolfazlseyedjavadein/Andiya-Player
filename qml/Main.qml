@@ -369,7 +369,7 @@ ApplicationWindow {
 
                     NavRailButton {
                         glyph: "i"
-                        label: "Creator"
+                        label: updateChecker.availableVersion ? "Update" : "About"
                         onClicked: aboutDialog.open()
                     }
                     NavRailButton {
@@ -757,6 +757,12 @@ ApplicationWindow {
         onSubtitleRequested: subtitleDialog.open()
     }
     AboutDialog { id: aboutDialog; parent: Overlay.overlay }
+    Connections {
+        target: updateChecker
+        function onUpdateFound(version) {
+            toast.show("Andiya " + version + " is available", "Open About to view the release.")
+        }
+    }
     ShortcutsDialog { id: shortcutsDialog; parent: Overlay.overlay }
     NetworkStreamDialog { id: networkStreamDialog; parent: Overlay.overlay }
 

@@ -6,6 +6,7 @@
 #include <QTimer>
 #include <QIcon>
 #include "SelfTests.h"
+#include "UpdateChecker.h"
 #include <QQuickWindow>
 #include <QDir>
 #include <QSettings>
@@ -58,7 +59,9 @@ int main(int argc, char *argv[])
     QObject::connect(&player, &PlayerController::lastCapturePathChanged, &screenshots,
                      &ScreenshotListModel::refresh);
 
+    UpdateChecker updateChecker(!uiSmoke);
     QQmlApplicationEngine engine;
+    engine.rootContext()->setContextProperty("updateChecker", &updateChecker);
     engine.addImageProvider("frames",new FrameStore);
     engine.rootContext()->setContextProperty("studio",&studio);
     engine.rootContext()->setContextProperty(QStringLiteral("player"), &player);

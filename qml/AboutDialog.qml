@@ -33,7 +33,7 @@ Popup {
 
             Text {
                 Layout.fillWidth: true
-                text: "Creator"
+                text: "About Andiya"
                 color: Theme.text
                 font.pixelSize: Theme.fontScale * 22
                 font.weight: Font.DemiBold
@@ -123,6 +123,27 @@ Popup {
             }
         }
 
+        RowLayout {
+            Layout.alignment: Qt.AlignHCenter
+            visible: !updateChecker.storeManaged
+            Button {
+                text: "Check for updates"
+                enabled: !updateChecker.busy
+                onClicked: updateChecker.check()
+            }
+            Button {
+                text: "View release"
+                visible: updateChecker.availableVersion.length > 0
+                onClicked: Qt.openUrlExternally("https://github.com/abolfazlseyedjavadein/Andiya-Player/releases/tag/v" + updateChecker.availableVersion)
+            }
+        }
+        Text {
+            Layout.fillWidth: true
+            visible: text.length > 0
+            text: updateChecker.storeManaged ? "Updates are managed by your package provider." : updateChecker.message
+            horizontalAlignment: Text.AlignHCenter
+            color: Theme.textSecondary
+        }
         Text {
             Layout.fillWidth: true
             text: "Andiya " + Qt.application.version + "  |  Open-source media core"

@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.24)
 
-project(Andiya VERSION 0.1.9 LANGUAGES CXX)
+project(Andiya VERSION 0.1.10 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -59,6 +59,8 @@ qt_add_executable(Andiya WIN32
     src/SelfTests.cpp
     src/SelfTests.h
     src/main.cpp
+    src/UpdateChecker.cpp
+    src/UpdateChecker.h
     src/player/PlayerController.cpp
     src/player/PlayerController.h
     src/player/AudioPlaybackBuffer.cpp
